@@ -44,11 +44,17 @@ function render(lang) {
 }
 buttons.forEach(button => button.onclick = () => {
   render(button.lang);
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang', button.lang);
+    history.replaceState(history.state, '', url);
+  }
   try { localStorage.setItem('farm.language', button.lang); } catch {}
 });
 let language = 'th';
 try { if (localStorage.getItem('farm.language') === 'en') language = 'en'; } catch {}
-render(language);
+const requested = new URLSearchParams(location.search).get('lang');
+render(requested === 'th' || requested === 'en' ? requested : language);
 function highlight() {
   document.querySelectorAll('nav a').forEach(link => {
     if (link.hash === (location.hash || '#home')) link.setAttribute('aria-current', 'location');
