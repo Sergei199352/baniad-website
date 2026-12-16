@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[ชื่อฟาร์ม]</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./content.js"></script>
+<script defer src="./site.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 4 4 5-7 5 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-13 8l-5 2 1-6a9 9 0 1 1 17-4Z"/><path d="M8 11h.1m4 0h.1m4 0h.1"/></symbol>
+</svg>
+<a href="#main" class="skip" data-key="skip"></a>
+<header>
+<a class="brand" href="#home"><span class="logo" data-key="logo"></span><span data-key="name"></span></a>
+<nav><a href="#home" data-key="home"></a><a href="#about" data-key="about"></a><a href="#catalogue" data-key="catalogue"></a><a href="#contact" data-key="contact"></a></nav>
+<div class="languages"><button lang="th" aria-label="ภาษาไทย">TH</button><button lang="en" aria-label="English">EN</button></div>
+</header>
+<main id="main">
+<section id="home">
+<div class="copy">
+<div class="eyebrow" data-key="welcome"></div>
+<h1 data-key="name"></h1>
+<p data-key="intro"></p>
+<div class="actions">
+<a href="#catalogue"><span data-key="browse"></span><svg><use href="#arrow"/></svg></a>
+<a href="#contact"><svg><use href="#chat"/></svg><span data-key="contact"></span></a>
+</div></div>
+<div class="landscape"><span class="label"><svg><use href="#photo"/></svg><span data-key="cover"></span></span></div>
+</section>
+<section id="about">
+<svg class="sprout" viewBox="0 0 40 40" aria-hidden="true"><path d="M19 34V22C19 10 30 6 36 6q0 18-17 16M19 27Q4 28 4 13q15 0 15 14m0-5 9-9M19 27l-8-8"/></svg>
+<h2 data-key="about"></h2><p data-key="description"></p>
+</section>
+<section id="catalogue"><h2 data-key="catalogue"></h2><div id="cards"></div></section>
+<section id="contact"><h2 data-key="contact"></h2><div id="channels"></div></section>
+</main>
+</body></html>
