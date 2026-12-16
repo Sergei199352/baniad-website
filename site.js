@@ -3,8 +3,8 @@ const preview = viewer.querySelector('img');
 function showGallery(photos, index, lang) {
   function move(step) {
     index = (index + step + photos.length) % photos.length;
-    preview.src = photos[index].src;
-    preview.alt = photos[index][lang];
+    preview.src = photos[index].image;
+    preview.alt = photos[index].alt[lang];
     viewer.querySelector('span').textContent = (index + 1) + ' / ' + photos.length;
   }
   viewer.querySelector('#prev').onclick = () => move(-1);
@@ -33,36 +33,25 @@ function render(lang) {
     const number = String(index + 1).padStart(2, '0');
     const card = document.createElement('article');
     card.innerHTML = '<h3></h3><dl></dl>';
-    const name = value(item.name) || value(item.breed) || '[' + t.chicken + ' ' + number + ']';
-    card.querySelector('h3').textContent = name;
-    if (item.photos) {
-      const gallery = document.createElement('div');
-      gallery.className = 'gallery';
-      item.photos.forEach((photo, i) => {
-        const button = document.createElement('button');
-        const img = new Image();
-        img.loading = 'lazy';
-        img.src = photo.src;
-        img.alt = photo[lang];
-        button.append(img);
-        button.onclick = () => showGallery(item.photos, i, lang);
-        gallery.append(button);
-      });
-      card.append(gallery);
-    } else if (item.image) {
-      const img = new Image();
-      img.src = item.image;
-      img.alt = name;
-      img.style.width = '100%';
-      card.prepend(img);
-    }
-    for (const key of ['breed', 'age', 'weight', 'availability', 'price']) {
-      if (key === 'breed' && !value(item.name)) continue;
-      if (!value(item[key])) continue;
+    card.querySelector('h3').textContent = value(item.name) || t.chicken + ' ' + number;
+    const button = document.createElement('button');
+    button.className = 'picture';
+    const img = new Image();
+    img.loading = 'lazy';
+    img.src = item.image;
+    img.alt = value(item.alt);
+    button.append(img);
+    button.onclick = () => showGallery(listings, index, lang);
+    card.prepend(button);
+    const defaults = {
+      breed: value(farmBreed), age: '—', weight: value(saleWeight),
+      availability: t.ask, price: t.ask
+    };
+    for (const key of Object.keys(defaults)) {
       const label = document.createElement('dt');
       const detail = document.createElement('dd');
       label.textContent = t[key];
-      detail.textContent = value(item[key]);
+      detail.textContent = value(item[key]) || defaults[key];
       card.querySelector('dl').append(label, detail);
     }
     return card;
