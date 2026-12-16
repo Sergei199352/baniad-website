@@ -5,6 +5,6 @@ Open `public/index.html` directly or run `python3 -m http.server 8000 --bind 127
 ## Fill in the site
 
 - Edit both languages in `public/content.js` under `translations`. Thai is the default. The browser saves the selection under `farm.language`.
-- In the same file, edit `listings`. Use strings for shared values or objects like `{ th: '8 เดือน', en: '8 months' }`. Put photos in `public/images/` and set each `image` to a relative path like `./images/01.jpg`. Empty fields are hidden. The breed serves as the heading when no individual name is supplied.
-- In `contacts`, enter complete HTTPS links or a `mailto:` link for email. Leave unused entries blank to keep them inactive.
-- The homepage uses `public/images/bird-0.jpg`. The gallery uses the numbered photos and bilingual alt text in `listings[0].photos`. Keep the original files in `public/chickens/` locally.
+- Each entry in `listings` creates one numbered card. Set `image` and bilingual `alt` text. Optional fields include `name`, `breed`, `age`, `weight`, `availability` and `price`. Use strings or objects like `{ th: '8 เดือน', en: '8 months' }`. Blank breed and weight use the farm defaults. Unknown ages show a dash. Price and availability default to an enquiry.
+- In `contacts`, enter complete HTTPS links and leave unverified channels blank.
+- The homepage also uses `public/images/bird-0.jpg`. Keep original photos in `public/chickens/` locally.
