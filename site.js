@@ -10,7 +10,7 @@ function render(lang) {
     const number = String(index + 1).padStart(2, '0');
     const card = document.createElement('article');
     card.innerHTML = '<div class="picture"><span class="label"><svg><use href="#photo"/></svg><span></span></span></div><h3></h3><dl></dl>';
-    const name = value(item.name) || '[' + t.chicken + ' ' + number + ']';
+    const name = value(item.name) || value(item.breed) || '[' + t.chicken + ' ' + number + ']';
     card.querySelector('h3').textContent = name;
     if (item.image) {
       const img = new Image();
@@ -18,13 +18,15 @@ function render(lang) {
       img.alt = name;
       card.querySelector('.picture').replaceChildren(img);
     } else {
-      card.querySelector('.label span').textContent = t.photo + ' ' + number;
+      card.querySelector('.label span').textContent = t.photo;
     }
     for (const key of ['breed', 'age', 'weight', 'availability', 'price']) {
+      if (key === 'breed' && !value(item.name)) continue;
+      if (!value(item[key])) continue;
       const label = document.createElement('dt');
       const detail = document.createElement('dd');
       label.textContent = t[key];
-      detail.textContent = value(item[key]) || '—';
+      detail.textContent = value(item[key]);
       card.querySelector('dl').append(label, detail);
     }
     return card;
