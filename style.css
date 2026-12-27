@@ -14,8 +14,9 @@ nav{order:1;width:100%;justify-content:space-between;font-size:clamp(13px,3.6vw,
 nav a{padding:9px 0;border-bottom:3px solid transparent}
 nav a:hover,nav [aria-current]{border-color:#e7ae46}
 .languages{background:#e9ecdf;border-radius:30px;padding:3px}
-button{border-radius:30px;font:bold 14px Arial;width:43px;height:35px}
-button[aria-pressed=true],.actions a:first-child,#contact{background:#214c38;color:white}
+button,.languages a{border-radius:30px;font:bold 14px Arial;width:43px;height:35px}
+.languages a{display:grid;place-items:center}
+.languages [aria-current],.actions a:first-child,#contact{background:#214c38;color:white}
 section{scroll-margin:16px}
 #home{background:#e9efdb;border-radius:26px;overflow:hidden;position:relative}
 .copy{padding:32px 6%;position:relative;z-index:1}
