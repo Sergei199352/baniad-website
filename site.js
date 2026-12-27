@@ -32,7 +32,7 @@ function render(lang) {
   document.querySelector('#cards').replaceChildren(...listings.map((item, index) => {
     const number = String(index + 1).padStart(2, '0');
     const card = document.createElement('article');
-    card.innerHTML = '<h3></h3><dl></dl>';
+    card.innerHTML = '<h3></h3>';
     card.querySelector('h3').textContent = value(item.name) || t.chicken + ' ' + number;
     const button = document.createElement('button');
     button.className = 'picture';
@@ -43,27 +43,26 @@ function render(lang) {
     button.append(img);
     button.onclick = () => showGallery(listings, index, lang);
     card.prepend(button);
-    const defaults = {
-      breed: value(farmBreed), age: '—', weight: value(saleWeight),
-      availability: t.ask, price: t.ask
-    };
-    for (const key of Object.keys(defaults)) {
+    const details = document.createElement('dl');
+    for (const key of ['breed', 'weight', 'availability', 'price']) {
+      const field = value(item[key])?.trim();
+      if (!field) continue;
       const label = document.createElement('dt');
       const detail = document.createElement('dd');
       label.textContent = t[key];
-      detail.textContent = value(item[key]) || defaults[key];
-      card.querySelector('dl').append(label, detail);
+      detail.textContent = field;
+      details.append(label, detail);
     }
+    if (details.childElementCount) card.append(details);
     return card;
   }));
-  document.querySelector('#channels').replaceChildren(...Object.entries(contacts).map(([name, url]) => {
-    const active = /^(https:\/\/|mailto:).+/i.test(url);
-    const el = document.createElement(active ? 'a' : 'div');
-    if (active) el.href = url;
-    el.textContent = name === 'Email' ? t.email : name;
-    const status = document.createElement('small');
-    status.textContent = active ? '↗' : t.pending;
-    el.append(status);
+  document.querySelector('#channels').replaceChildren(...Object.entries(contacts).map(([name, [url, detail]]) => {
+    const el = document.createElement('a');
+    el.href = url;
+    el.textContent = t[name] + ' ↗';
+    const info = document.createElement('small');
+    info.textContent = detail;
+    el.append(info);
     return el;
   }));
 }
