@@ -49,10 +49,10 @@ article{border:1px solid #e2e2d5;background:white;border-radius:20px;overflow:hi
 h3{font-size:22px;margin:18px 22px 8px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 22px 22px}
 dd{text-align:right;margin:0;font-weight:bold}
-dt:last-of-type,dd:last-child{border-top:1px solid #eee;padding-top:8px}
+h3:last-child{margin-bottom:22px}
 #contact{border-radius:24px;margin-bottom:32px;padding:32px 4%}
 #channels{gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr))}
-#channels>*{padding:14px;background:#ffffff12;border-radius:12px}
+#channels>*{overflow-wrap:anywhere;padding:14px;background:#ffffff12;border-radius:12px}
 small{display:block;color:#d5dfca}
 #channels a{text-decoration:underline}
 @media(min-width:760px){
